@@ -1,0 +1,104 @@
+.card {
+  border-radius: var(--radius-lg);
+  transition: all var(--transition-base);
+  width: 100%;
+  text-align: left;
+}
+
+.clickable {
+  cursor: pointer;
+  background: none;
+  border: none;
+  font: inherit;
+  color: inherit;
+}
+
+/* Padding */
+.pad-none { padding: 0; }
+.pad-sm { padding: var(--space-4); }
+.pad-md { padding: var(--space-6); }
+.pad-lg { padding: var(--space-8); }
+
+/* Variants */
+.default {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-secondary);
+}
+
+.default:hover {
+  border-color: var(--border-primary);
+}
+
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 8px 32px hsla(0, 0%, 0%, 0.2);
+}
+
+.glass:hover {
+  border-color: var(--glass-border-hover);
+  box-shadow: 0 12px 40px hsla(0, 0%, 0%, 0.25);
+}
+
+.elevated {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-primary);
+  box-shadow: var(--shadow-lg);
+}
+
+.elevated:hover {
+  box-shadow: var(--shadow-xl);
+  transform: translateY(-2px);
+}
+
+.interactive {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 8px 32px hsla(0, 0%, 0%, 0.2);
+}
+
+.interactive:hover {
+  border-color: var(--accent-purple);
+  box-shadow: var(--shadow-glow-purple);
+  transform: translateY(-4px) scale(1.01);
+}
+
+.gradient-border {
+  background: var(--bg-secondary);
+  position: relative;
+  border: none;
+}
+
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: var(--radius-lg);
+  background: var(--accent-gradient);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Sub-components */
+.header {
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--border-secondary);
+  margin-bottom: var(--space-4);
+}
+
+.content {
+  flex: 1;
+}
+
+.footer {
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border-secondary);
+  margin-top: var(--space-4);
+}
